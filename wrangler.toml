@@ -1,0 +1,20 @@
+# 部署请优先用 `node deploy.mjs`（走 REST API），原因见下。
+#
+# 说明：某些账号下 `wrangler deploy` 会产出无法启动的脚本（边缘一请求就 1101），
+# 所以仓库里保留 deploy.mjs 作为可靠部署方式。
+#
+# 架构：
+#   dns-panel  面板 + /ip 订阅文本 + DNS 切换 API + 模板订阅生成器
+#   sub-gen    订阅生成器（/sub 由 dns-panel 内部转发过来，对外不可见）
+
+name = "dns-panel"
+main = "merged-worker.js"
+compatibility_date = "2025-09-07"
+
+# 下面的 id 换成你自己的 KV Namespace ID
+[[kv_namespaces]]
+binding = "IP_CACHE"
+id = "替换为你的KV_Namespace_ID"
+
+[triggers]
+crons = ["*/30 * * * *"]

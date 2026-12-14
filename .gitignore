@@ -1,0 +1,11 @@
+# 真实凭证，绝对不要提交
+.env
+
+# 构建产物
+build-*/
+.tmp-wrangler-*.toml
+
+# 本地依赖与日志
+node_modules/
+*.log
+.DS_Store
